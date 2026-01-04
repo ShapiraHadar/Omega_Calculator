@@ -36,7 +36,6 @@ PRECEDENCE = {
 INFIX = "+-*/^%$&@"
 POSTFIX = "!#"
 
-
 class Parser:
     def __init__(self, tokens):
         self.tokens = tokens
@@ -52,8 +51,9 @@ class Parser:
 
     def _parse_expression(self, min_prec, ctx):
         """
-        min_prec used as the current iteration precedence, start in low precedence and climb up when finished parsing lower prec.
+        min_prec used as the current iteration precedence
         ctx used as context to current iteration.
+        works by building a call tree recursively starting with lower precedence and collapsing it to get an answer
         """
         left = self._parse_prefix(ctx)
         while self._has():

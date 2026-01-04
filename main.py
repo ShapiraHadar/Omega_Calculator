@@ -1,3 +1,7 @@
 from calculator import calculate,evaluate
 while True:
-     print(calculate(input()))
+     try:
+         expression = input("")
+     except KeyboardInterrupt:
+         break
+     print(calculate(expression))

@@ -39,6 +39,8 @@ def op_factorial(x):
     xi = int(x)
     if x != xi:
         raise InvalidOperationException("Factorial on non-integer")
+    if xi>1000:
+        raise OverflowError("Operation too big")
     res = 1
     k = 2
     while k <= xi:

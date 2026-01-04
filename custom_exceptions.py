@@ -24,11 +24,9 @@ class MismatchedParenthesesException(CalculatorError):
     def __init__(self):
         super().__init__("Mismatched parentheses")
 
-
 class DivisionByZeroException(CalculatorError):
     def __init__(self):
         super().__init__("Division by zero")
-
 
 class InvalidOperationException(CalculatorError):
     def __init__(self, message="Invalid operation"):
