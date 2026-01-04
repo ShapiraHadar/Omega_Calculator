@@ -53,7 +53,7 @@ class Parser:
     def _parse_expression(self, min_prec, ctx):
         """
         min_prec used as the current iteration precedence, start in low precedence and climb up when finished parsing lower prec.
-
+        ctx used as context to current iteration.
         """
         left = self._parse_prefix(ctx)
         while self._has():
@@ -118,6 +118,9 @@ class Parser:
         raise InvalidSyntaxException("Bad token: " + str(t.text))
 
     def _parse_tilde_number(self):
+        """
+            used to parse tilde operations(more complex thus implemented here and not in operations.py module)
+        """
         if not self._has():
             raise InvalidSyntaxException("~ must be before a number")
         sign = 1
@@ -133,7 +136,7 @@ class Parser:
 
     def _initial_sign(self):
         """
-        used to get rid
+        used to parse sign seqences before a number
         """
         sign = 1
         while self._has() and self._cur().kind == "SYM" and (self._cur().text == "+" or self._cur().text == "-"):

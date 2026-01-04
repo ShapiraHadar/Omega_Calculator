@@ -48,15 +48,20 @@ def op_factorial(x):
 
 # TILDE OPERATION (~) IN PARSER MODULE(MORE COMPLEX)
 
-def op_digit_sum(x):
-    if x<0:
+def op_digit_sum(x: float):
+    """
+    returns the digit sum of x.
+    limitations:
+    -inaccurate for very large numbers (>4.5E15) - raises exception
+    -inaccurate for very accurate floats (trims after 12 decimal digits) - does not raise exception - users' responsibility
+    """
+    if x < 0:
         raise InvalidOperationException("# only works on non negative numbers")
-    if x!=round(x,12):
-        raise InvalidOperationException("cannot compute digit sum with accuracy higher than 12 decimal digits") # floating digits unreliable in high accuracy
+    if x>2**52:
+        raise InvalidOperationException(f"cannot compute digit sum of {x} because it is too large")
+    s = format(x, f".12f") # might not be accurate
+    s=s.replace(".", "")
     _sum=0
-    x_string=f"{x:.12f}" # avoid scientific notation (0.0...01=E-11 => _sum=12 => wrong)
-    for digit in x_string:
-        if digit.isdigit():
-            _sum += int(digit)
+    for dig in s:
+        _sum += int(dig)
     return _sum
-

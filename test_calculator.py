@@ -69,3 +69,9 @@ def test_minus():
     assert calculate("~--~-3").startswith("error")
     assert calculate("~~3").startswith("error")
     assert calculate("2--3!").startswith("error")
+
+def test_digit_sum():
+    for i in range(1,17): # limit of accuracy
+        assert calculate("1"*i+"#") == i
+    for i in range(1,13): # limit of accuracy
+        assert calculate("0."+"1"*i+"#") == i
